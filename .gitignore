@@ -9,3 +9,4 @@ build/
 *.obj
 .env
 .impeccable/
+._*
