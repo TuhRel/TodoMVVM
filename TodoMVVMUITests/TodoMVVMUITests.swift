@@ -244,16 +244,18 @@ final class TodoMVVMUITests: XCTestCase {
         app.cells.containing(.button, identifier: "toggle-\(title)").firstMatch
     }
 
-    /// Types into a text field. Slowly types one letter at a time, for the demo video.
+    /// Types into a text field. Slowly types one word at a time, for the demo video.
     @MainActor
     private func type(_ text: String, into identifier: String, slowly: Bool = false) {
         let field = element(identifier)
         XCTAssertTrue(field.waitForExistence(timeout: 5))
         field.tap()
         if slowly {
-            for letter in text {
-                field.typeText(String(letter))
-                Thread.sleep(forTimeInterval: 0.09)
+            // One word at a time: each typeText call takes about a second on the cloud Mac.
+            var words = text.split(separator: " ", omittingEmptySubsequences: false).map(String.init)
+            for index in words.indices.dropLast() { words[index] += " " }
+            for word in words where !word.isEmpty {
+                field.typeText(word)
             }
         } else {
             field.typeText(text)

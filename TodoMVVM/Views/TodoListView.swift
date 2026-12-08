@@ -78,6 +78,8 @@ struct TodoListView: View {
                     .background(.bar)
             }
             .navigationTitle("To-Do List")
+            // A large title would sit behind the pinned summary, so use the compact one.
+            .navigationBarTitleDisplayMode(.inline)
             .scrollDismissesKeyboard(.interactively)
             .toolbar {
                 ToolbarItemGroup(placement: .keyboard) {
